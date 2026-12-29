@@ -1,0 +1,27 @@
+:root {
+  color-scheme: light;
+
+  /* Background & Surface */
+  --bg-primary: #f0f9ff;
+  --bg-gradient: linear-gradient(160deg, #ffffff 0%, #e0f2fe 50%, #bae6fd 100%);
+  --bg-card: rgba(255, 255, 255, 0.88);
+  --border-color: #bae6fd;
+
+  /* Text */
+  --text-primary: #0c4a6e;
+  --text-muted: #64748b;
+
+  /* Brand / Ocean Blue */
+  --ocean-500: #0ea5e9;
+  --ocean-600: #0284c7;
+  --ocean-gradient: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+
+  /* Chart & Status Accents */
+  --accent-ctl: #0284c7;   /* Biru laut */
+  --accent-atl: #f43f5e;   /* Coral / merah muda */
+  --accent-tsb: #10b981;   /* Hijau segar */
+  --accent-cig: #f59e0b;   /* Amber */
+
+  /* Shadow lembut */
+  --shadow-card: 0 4px 20px -4px rgba(2, 132, 199, 0.12);
+}
