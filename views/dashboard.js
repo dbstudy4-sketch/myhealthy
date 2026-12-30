@@ -17,10 +17,10 @@ export default {
         let chartInstance = null;
 
         const periodOptions = [
-            { value: 'week', label: 'Minggu', days: 7 },
-            { value: 'month', label: 'Bulan', days: 30 },
-            { value: 'quarter', label: '3 Bln', days: 90 },
-            { value: 'year', label: 'Tahun', days: 365 },
+            { value: 'week', label: '7H', days: 7 },
+            { value: 'month', label: '30H', days: 30 },
+            { value: 'quarter', label: '90H', days: 90 },
+            { value: 'year', label: '1T', days: 365 },
         ];
 
         const activeDays = computed(() => {
