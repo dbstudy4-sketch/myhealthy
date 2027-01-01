@@ -31,7 +31,7 @@ const routes = [
         props: true,
         meta: { title: 'Detail Aktivitas' }
     },
-        {
+    {
         path: '/analytics',
         name: 'analytics',
         component: Analytics,
