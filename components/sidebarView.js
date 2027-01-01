@@ -63,6 +63,7 @@ export default {
                         <i data-lucide="flame" class="w-5 h-5 text-amber-500"></i>
                         <span class="text-sm">Log Rokok</span>
                     </router-link>
+                    -->
 
                     <router-link
                         to="/sleep"
@@ -72,6 +73,7 @@ export default {
                         <i data-lucide="moon" class="w-5 h-5 text-indigo-500"></i>
                         <span class="text-sm">Sleep</span>
                     </router-link>
+                    <!--
 
                     <router-link
                         to="/coach"
