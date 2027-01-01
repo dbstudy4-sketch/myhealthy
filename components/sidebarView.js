@@ -54,6 +54,16 @@ export default {
                     </router-link>
 
                     <router-link
+                        to="/training-log"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition"
+                        :class="$route.path === '/training-log' ? 'btn-ocean shadow-sm shadow-sky-200 font-semibold' : 'text-sky-900 hover:bg-sky-50'"
+                    >
+                        <i data-lucide="calendar-days" class="w-5 h-5 text-sky-500"></i>
+                        <span class="text-sm">Training Log</span>
+                    </router-link>
+
+
+                    <router-link
                         to="/sleep"
                         class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition"
                         :class="$route.path === '/sleep' ? 'btn-ocean shadow-sm shadow-sky-200 font-semibold' : 'text-sky-900 hover:bg-sky-50'"
