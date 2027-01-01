@@ -338,9 +338,10 @@ export default {
                 </div>
 
                 <div v-if="recentActivities.length" class="divide-y divide-sky-100/80">
-                    <div
+                    <router-link
                         v-for="a in recentActivities"
                         :key="a.id"
+                        :to="'/activity/' + a.id"
                         class="py-3 flex items-center justify-between gap-3"
                     >
                         <div class="min-w-0">
@@ -360,7 +361,7 @@ export default {
                                 <span v-if="a.load != null" class="text-sky-600 font-medium"> • L{{ a.load }}</span>
                             </p>
                         </div>
-                    </div>
+                    </router-link>
                 </div>
 
                 <p v-else class="py-6 text-center text-xs text-slate-400">
