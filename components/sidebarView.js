@@ -53,6 +53,15 @@ export default {
                         <span class="text-sm">Activities</span>
                     </router-link>
 
+                    <router-link
+                        to="/sleep"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition"
+                        :class="$route.path === '/sleep' ? 'btn-ocean shadow-sm shadow-sky-200 font-semibold' : 'text-sky-900 hover:bg-sky-50'"
+                    >
+                        <i data-lucide="moon" class="w-5 h-5 text-indigo-500"></i>
+                        <span class="text-sm">Sleep</span>
+                    </router-link>
+
                     <!-- Aktifkan satu per satu setelah file views/ dibuat:
 
                     <router-link
@@ -63,17 +72,6 @@ export default {
                         <i data-lucide="flame" class="w-5 h-5 text-amber-500"></i>
                         <span class="text-sm">Log Rokok</span>
                     </router-link>
-                    -->
-
-                    <router-link
-                        to="/sleep"
-                        class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition"
-                        :class="$route.path === '/sleep' ? 'btn-ocean shadow-sm shadow-sky-200 font-semibold' : 'text-sky-900 hover:bg-sky-50'"
-                    >
-                        <i data-lucide="moon" class="w-5 h-5 text-indigo-500"></i>
-                        <span class="text-sm">Sleep</span>
-                    </router-link>
-                    <!--
 
                     <router-link
                         to="/coach"
