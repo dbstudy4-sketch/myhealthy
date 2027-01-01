@@ -4,8 +4,8 @@ import { Logger } from './services/debug.js';
 const Dashboard = () => import('../views/dashboard.js');
 
 // Aktifkan satu per satu setelah file di folder views/ dibuat:
-// const Activities = () => import('../views/activities.js');
-// const ActivityDetail = () => import('../views/activityDetail.js');
+const Activities = () => import('../views/activities.js');
+const ActivityDetail = () => import('../views/activityDetail.js');
 // const Tobacco = () => import('../views/TobaccoEngine.js');
 // const Sleep = () => import('../views/sleep.js');
 
@@ -16,7 +16,6 @@ const routes = [
         component: Dashboard,
         meta: { title: 'Ringkasan' }
     },
-    /*
     {
         path: '/activities',
         name: 'activities',
@@ -30,6 +29,7 @@ const routes = [
         props: true,
         meta: { title: 'Detail Aktivitas' }
     },
+    /*
     {
         path: '/tobacco',
         name: 'tobacco',
