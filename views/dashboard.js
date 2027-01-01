@@ -336,7 +336,7 @@ export default {
                     <h2 class="text-sm font-bold text-sky-950">Sesi Terbaru</h2>
                     <router-link to="/activities" class="text-[11px] font-semibold text-sky-600 hover:text-sky-800">
                        Lihat semua →
-                    /router-link>
+                    </router-link>
                 </div>
 
                 <div v-if="recentActivities.length" class="divide-y divide-sky-100/80">
