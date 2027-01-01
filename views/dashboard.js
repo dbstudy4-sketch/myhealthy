@@ -334,7 +334,9 @@ export default {
             <section class="card-ocean rounded-2xl p-4">
                 <div class="flex items-center justify-between mb-3">
                     <h2 class="text-sm font-bold text-sky-950">Sesi Terbaru</h2>
-                    <span class="text-[11px] text-slate-500">Maks 8 sesi</span>
+                    <router-link to="/activities" class="text-[11px] font-semibold text-sky-600 hover:text-sky-800">
+                       Lihat semua →
+                    /router-link>
                 </div>
 
                 <div v-if="recentActivities.length" class="divide-y divide-sky-100/80">
