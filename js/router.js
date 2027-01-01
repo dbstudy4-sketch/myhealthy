@@ -7,7 +7,7 @@ const Dashboard = () => import('../views/dashboard.js');
 const Activities = () => import('../views/activities.js');
 const ActivityDetail = () => import('../views/activityDetail.js');
 // const Tobacco = () => import('../views/TobaccoEngine.js');
-// const Sleep = () => import('../views/sleep.js');
+const Sleep = () => import('../views/sleep.js');
 
 const routes = [
     {
@@ -35,14 +35,13 @@ const routes = [
         name: 'tobacco',
         component: Tobacco,
         meta: { title: 'Log Rokok' }
-    },
+    }, */
     {
         path: '/sleep',
         name: 'sleep',
         component: Sleep,
         meta: { title: 'Tidur & Recovery' }
     },
-    */
     {
         path: '/:pathMatch(.*)*',
         redirect: '/'
