@@ -63,13 +63,12 @@ export default {
                     </router-link>
 
                     <router-link
-                    to="/analytics"   class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition"
-    :class="$route.path === '/analytics' ? 'btn-ocean shadow-sm shadow-sky-200 font-semibold' : 'text-sky-900 hover:bg-sky-50'"
->
-    <i data-lucide="trending-up" class="w-5 h-5 text-sky-500"></i>
-    <span class="text-sm">Analytics</span>
-</router-link>
-
+                        to="/analytics"   class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition"
+                        :class="$route.path === '/analytics' ? 'btn-ocean shadow-sm shadow-sky-200 font-semibold' : 'text-sky-900 hover:bg-sky-50'"
+                    >
+                        <i data-lucide="trending-up" class="w-5 h-5 text-sky-500"></i>
+                        <span class="text-sm">Analytics</span>
+                    </router-link>
 
                     <!-- Aktifkan satu per satu setelah file views/ dibuat:
 
