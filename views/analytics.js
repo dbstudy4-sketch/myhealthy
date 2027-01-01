@@ -481,4 +481,4 @@ export default {
             </section>
         </div>
     `
-}:
+};
