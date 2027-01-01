@@ -42,7 +42,7 @@ export default {
                         <span class="text-sm">Dashboard</span>
                     </router-link>
 
-                    <!-- Aktifkan satu per satu setelah file views/ dibuat:
+                    
 
                     <router-link
                         to="/activities"
@@ -52,6 +52,8 @@ export default {
                         <i data-lucide="activity" class="w-5 h-5"></i>
                         <span class="text-sm">Activities</span>
                     </router-link>
+
+                    <!-- Aktifkan satu per satu setelah file views/ dibuat:
 
                     <router-link
                         to="/tobacco"
