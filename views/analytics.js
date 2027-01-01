@@ -446,3 +446,38 @@ export default {
                 </div>
                 <div class="relative h-56">
                     <canvas v-if="wellness.length" ref="acwrCanvas"></canvas>
+                    <div v-else class="h-full flex items-center justify-center text-xs text-slate-400">
+                        Belum ada data wellness.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grafik 2: Volume & Load Mingguan -->
+            <section class="card-ocean rounded-2xl p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-sm font-bold text-sky-950">Volume &amp; Load Mingguan (Run)</h2>
+                    <span class="text-[11px] text-slate-500">{{ weeklyStats.length }} minggu</span>
+                </div>
+                <div class="relative h-56">
+                    <canvas v-if="weeklyStats.length" ref="weeklyCanvas"></canvas>
+                    <div v-else class="h-full flex items-center justify-center text-xs text-slate-400">
+                        Belum ada data lari mingguan.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grafik 3: Efisiensi Aerobik (Pace vs HR) -->
+            <section class="card-ocean rounded-2xl p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-sm font-bold text-sky-950">Tren Pace vs Avg HR (Run ≥ 2 km)</h2>
+                    <span class="text-[11px] text-slate-500">Pace makin cepat = makin atas</span>
+                </div>
+                <div class="relative h-56">
+                    <canvas v-if="efficiencyRuns.length" ref="efficiencyCanvas"></canvas>
+                    <div v-else class="h-full flex items-center justify-center text-xs text-slate-400">
+                        Belum cukup data pace &amp; HR.
+                    </div>
+                </div>
+            </section>
+        </div>
+    `
