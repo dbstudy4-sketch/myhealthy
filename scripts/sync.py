@@ -60,6 +60,13 @@ def map_activity(a: dict) -> dict:
         "ctl": round(a.get("icu_ctl"), 1) if a.get("icu_ctl") is not None else None,
         "atl": round(a.get("icu_atl"), 1) if a.get("icu_atl") is not None else None,
         "rpe": a.get("icu_rpe") or a.get("perceived_exertion"),
+        "hr_zone_times": act.get("icu_hr_zone_times"),
+        "icu_efficiency_factor": act.get("icu_efficiency_factor"),
+        "decoupling": act.get("decoupling"),
+        "intensity": act.get("icu_intensity"),
+        "calories": act.get("calories"),
+        "feel": act.get("feel"),
+        
     }
 
 
