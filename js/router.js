@@ -9,6 +9,8 @@ const ActivityDetail = () => import('../views/activityDetail.js');
 // const Tobacco = () => import('../views/TobaccoEngine.js');
 const Sleep = () => import('../views/sleep.js');
 const Analytics = () => import('../views/analytics.js');
+const TrainingLog = () => import('../views/trainingLog.js');
+
 
 
 const routes = [
@@ -36,6 +38,12 @@ const routes = [
         name: 'analytics',
         component: Analytics,
         meta: { title: 'Analytics' }
+    },
+        {
+        path: '/training-log',
+        name: 'training-log',
+        component: TrainingLog,
+        meta: { title: 'Training Log' }
     },
     /*
     {
