@@ -36,6 +36,11 @@ def map_wellness(w: dict) -> dict:
         "hrv": w.get("hrv"),
         "weight_kg": w.get("weight"),
         "sleep_sec": w.get("sleepSecs"),
+        "steps": w.get("steps"),
+        "sleep_score": w.get("sleepScore"),
+        "sleep_quality": w.get("sleepQuality"),
+        "vo2max": round(w.get("vo2max"), 1) if w.get("vo2max") is not None else None,
+        
     }
 
 
@@ -66,6 +71,12 @@ def map_activity(a: dict) -> dict:
         "intensity": a.get("icu_intensity"),
         "calories": a.get("calories"),
         "feel": a.get("feel"),
+        "trimp": round(a.get("trimp"), 1) if a.get("trimp") is not None else None,
+        "hrrc": a.get("icu_hrr") if isinstance(a.get("icu_hrr"), (int, float)) else None,
+        "polarization_index": round(a.get("polarization_index"), 2) if a.get("polarization_index") is not None else None,
+        "session_rpe": a.get("session_rpe"),
+        "stride_length": round(a.get("average_stride"), 2) if a.get("average_stride") is not None else None,
+        
         
     }
 
