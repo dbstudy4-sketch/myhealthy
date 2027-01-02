@@ -93,6 +93,8 @@ def supabase_upsert(table: str, rows: list[dict], on_conflict: str):
         "Prefer": "resolution=merge-duplicates,return=minimal",
     }
     resp = requests.post(url, headers=headers, json=rows, timeout=30)
+    if not resp.ok:
+        print(f"[{table}] Error {resp.status_code}: {resp.text}")
     resp.raise_for_status()
     print(f"[{table}] Berhasil upsert {len(rows)} baris.")
 
