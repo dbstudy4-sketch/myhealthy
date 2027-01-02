@@ -304,6 +304,33 @@ export default {
                             <p class="text-[10px] uppercase text-slate-500">Feel</p>
                             <p class="text-sm font-bold text-sky-900 mt-0.5">{{ feelLabel }}</p>
                         </div>
+                        <div class="bg-sky-50/70 border border-sky-100 rounded-xl p-3">
+                            <p class="text-[10px] uppercase text-slate-500">TRIMP</p>
+                            <p class="text-sm font-bold text-sky-900 mt-0.5">{{ activity.trimp != null ? Math.round(activity.trimp) : '-' }} </p>
+                        </div>
+                        <div class="bg-sky-50/70 border border-sky-100 rounded-xl p-3">
+                            <p class="text-[10px] uppercase text-slate-500">HRRc</p>
+                            <p class="text-sm font-bold text-sky-900 mt-0.5">{{ activity.hrrc != null ? activity.hrrc + ' bpm' : '-' }}</p>
+                        </div>
+<div class="bg-sky-50/70 border border-sky-100 rounded-xl p-3">
+    <p class="text-[10px] uppercase text-slate-500">Polarization Index</p>
+    <p class="text-sm font-bold text-sky-900 mt-0.5">
+        {{ activity.polarization_index != null ? Number(activity.polarization_index).toFixed(2) : '-' }}
+    </p>
+</div>
+<div class="bg-sky-50/70 border border-sky-100 rounded-xl p-3">
+    <p class="text-[10px] uppercase text-slate-500">S-RPE</p>
+    <p class="text-sm font-bold text-sky-900 mt-0.5">
+        {{ activity.session_rpe ?? (activity.rpe && activity.duration_min ? Math.round(activity.rpe * activity.duration_min) : '-') }}
+    </p>
+</div>
+<div class="bg-sky-50/70 border border-sky-100 rounded-xl p-3">
+    <p class="text-[10px] uppercase text-slate-500">Stride Length</p>
+    <p class="text-sm font-bold text-sky-900 mt-0.5">
+        {{ activity.stride_length != null ? Number(activity.stride_length).toFixed(2) + ' m' : '-' }}
+    </p>
+</div>
+
                     </div>
                 </section>
             </template>
