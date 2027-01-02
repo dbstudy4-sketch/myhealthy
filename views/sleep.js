@@ -28,7 +28,12 @@ export default {
             return found ? found.days : 30;
         });
 
-        const latest = computed(() => wellness.value[wellness.value.length - 1] || {});
+        const getLatestValid = (field) => {
+            for (let i = wellness.value.length - 1; i >= 0; i--) {
+                if (wellness.value[i][field] != null) return wellness.value[i][field];
+            }
+            return null;
+        };
 
         const avgSleepSec = computed(() => {
             const list = wellness.value.filter((w) => w.sleep_sec > 0);
@@ -42,19 +47,26 @@ export default {
             return Math.round(list.reduce((acc, w) => acc + w.resting_hr, 0) / list.length) + ' bpm';
         });
 
-        const avgHrv = computed(() => {
-            const list = wellness.value.filter((w) => w.hrv > 0);
-            if (!list.length) return '-';
-            return Math.round(list.reduce((acc, w) => acc + w.hrv, 0) / list.length) + ' ms';
+        const latestWeight = computed(() => {
+            const val = getLatestValid('weight_kg');
+            return val != null ? Number(val).toFixed(1) + ' kg' : '-';
         });
 
-        const latestWeight = computed(() => {
-            for (let i = wellness.value.length - 1; i >= 0; i--) {
-                if (wellness.value[i].weight_kg != null) {
-                    return wellness.value[i].weight_kg.toFixed(1) + ' kg';
-                }
-            }
-            return '-';
+        const avgSleepScore = computed(() => {
+            const list = wellness.value.map((w) => Number(w.sleep_score)).filter((v) => !Number.isNaN(v) && v > 0);
+            if (!list.length) return '-';
+            return Math.round(list.reduce((a, b) => a + b, 0) / list.length);
+        });
+
+        const avgSteps = computed(() => {
+            const list = wellness.value.map((w) => Number(w.steps)).filter((v) => !Number.isNaN(v) && v > 0);
+            if (!list.length) return '-';
+            return Math.round(list.reduce((a, b) => a + b, 0) / list.length).toLocaleString('id-ID');
+        });
+
+        const latestVo2Max = computed(() => {
+            const val = getLatestValid('vo2max');
+            return val != null ? Number(val).toFixed(1) : '-';
         });
 
         const recentRows = computed(() => [...wellness.value].reverse().slice(0, 14));
@@ -224,11 +236,12 @@ export default {
             loading,
             errorMsg,
             wellness,
-            latest,
             avgSleepSec,
             avgRhr,
-            avgHrv,
             latestWeight,
+            avgSleepScore,
+            avgSteps,
+            latestVo2Max,
             recentRows,
             sleepCanvas,
             hrCanvas,
@@ -266,36 +279,31 @@ export default {
             <p v-if="errorMsg" class="text-xs text-rose-600 px-1">Error: {{ errorMsg }}</p>
 
             <!-- KPI Ringkasan -->
-            <section class="grid grid-cols-2 md:grid-cols-4 gap-3 tabular-nums">
+            <section class="grid grid-cols-2 md:grid-cols-3 gap-3 tabular-nums">
                 <div class="card-ocean rounded-2xl p-4">
                     <p class="text-[11px] uppercase tracking-wider text-slate-500">Rata-rata Tidur</p>
                     <p class="text-2xl font-bold mt-1 text-sky-600">{{ formatSleep(avgSleepSec) }}</p>
+                </div>
+                <div class="card-ocean rounded-2xl p-4">
+                    <p class="text-[11px] uppercase tracking-wider text-slate-500">Avg Sleep Score</p>
+                    <p class="text-2xl font-bold mt-1 text-indigo-600">{{ avgSleepScore }}</p>
                 </div>
                 <div class="card-ocean rounded-2xl p-4">
                     <p class="text-[11px] uppercase tracking-wider text-slate-500">Avg Resting HR</p>
                     <p class="text-2xl font-bold mt-1 text-rose-500">{{ avgRhr }}</p>
                 </div>
                 <div class="card-ocean rounded-2xl p-4">
-                    <p class="text-[11px] uppercase tracking-wider text-slate-500">Avg HRV</p>
-                    <p class="text-2xl font-bold mt-1 text-sky-900">{{ avgHrv }}</p>
+                    <p class="text-[11px] uppercase tracking-wider text-slate-500">Avg Steps / Hari</p>
+                    <p class="text-2xl font-bold mt-1 text-sky-600">{{ avgSteps }}</p>
                 </div>
                 <div class="card-ocean rounded-2xl p-4">
                     <p class="text-[11px] uppercase tracking-wider text-slate-500">Berat Terakhir</p>
                     <p class="text-2xl font-bold mt-1 text-sky-900">{{ latestWeight }}</p>
                 </div>
                 <div class="card-ocean rounded-2xl p-4">
-    <p class="text-[11px] uppercase tracking-wider text-slate-500">Sleep Score</p>
-    <p class="text-2xl font-bold mt-1 text-indigo-600">{{ latestWellness?.sleep_score ?? '-' }}</p>
-</div>
-<div class="card-ocean rounded-2xl p-4">
-    <p class="text-[11px] uppercase tracking-wider text-slate-500">Steps Hari Ini</p>
-    <p class="text-2xl font-bold mt-1 text-sky-600">{{ latestWellness?.steps != null ? latestWellness.steps.toLocaleString('id-ID') : '-' }}</p>
-</div>
-<div class="card-ocean rounded-2xl p-4">
-    <p class="text-[11px] uppercase tracking-wider text-slate-500">VO2 Max</p>
-    <p class="text-2xl font-bold mt-1 text-emerald-600">{{ latestWellness?.vo2max ?? '-' }}</p>
-</div>
-
+                    <p class="text-[11px] uppercase tracking-wider text-slate-500">VO2 Max Terbaru</p>
+                    <p class="text-2xl font-bold mt-1 text-emerald-600">{{ latestVo2Max }}</p>
+                </div>
             </section>
 
             <!-- Grafik Durasi Tidur -->
@@ -343,7 +351,7 @@ export default {
                         <span class="text-sky-700 font-medium">{{ formatSleep(w.sleep_sec) }}</span>
                         <span class="text-rose-500 font-medium">{{ w.resting_hr ? w.resting_hr + ' bpm' : '-' }}</span>
                         <span class="text-sky-600 font-medium">{{ w.hrv ? Math.round(w.hrv) + ' ms' : '-' }}</span>
-                        <span class="text-slate-500 text-right w-14 shrink-0">{{ w.weight_kg ? w.weight_kg.toFixed(1) + ' kg' : '-' }}</span>
+                        <span class="text-slate-500 text-right w-14 shrink-0">{{ w.weight_kg ? Number(w.weight_kg).toFixed(1) + ' kg' : '-' }}</span>
                     </div>
                 </div>
 
