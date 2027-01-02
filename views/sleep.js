@@ -203,7 +203,7 @@ export default {
 
             const { data, error } = await sb
                 .from('wellness')
-                .select('date, resting_hr, hrv, weight_kg, sleep_sec')
+                .select('date, resting_hr, hrv, weight_kg, sleep_sec, steps, sleep_score, sleep_quality, vo2max')
                 .gte('date', oldest)
                 .order('date', { ascending: true });
 
@@ -283,6 +283,19 @@ export default {
                     <p class="text-[11px] uppercase tracking-wider text-slate-500">Berat Terakhir</p>
                     <p class="text-2xl font-bold mt-1 text-sky-900">{{ latestWeight }}</p>
                 </div>
+                <div class="card-ocean rounded-2xl p-4">
+    <p class="text-[11px] uppercase tracking-wider text-slate-500">Sleep Score</p>
+    <p class="text-2xl font-bold mt-1 text-indigo-600">{{ latestWellness?.sleep_score ?? '-' }}</p>
+</div>
+<div class="card-ocean rounded-2xl p-4">
+    <p class="text-[11px] uppercase tracking-wider text-slate-500">Steps Hari Ini</p>
+    <p class="text-2xl font-bold mt-1 text-sky-600">{{ latestWellness?.steps != null ? latestWellness.steps.toLocaleString('id-ID') : '-' }}</p>
+</div>
+<div class="card-ocean rounded-2xl p-4">
+    <p class="text-[11px] uppercase tracking-wider text-slate-500">VO2 Max</p>
+    <p class="text-2xl font-bold mt-1 text-emerald-600">{{ latestWellness?.vo2max ?? '-' }}</p>
+</div>
+
             </section>
 
             <!-- Grafik Durasi Tidur -->
