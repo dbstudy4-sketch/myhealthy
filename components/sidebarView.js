@@ -80,6 +80,16 @@ export default {
                         <span class="text-sm">Analytics</span>
                     </router-link>
 
+                    <router-link
+                        to="/records"
+                        class="flex items-center gap-3 px-3 py-2.5 rounded-xl transition"
+                        :class="$route.path === '/records' ? 'btn-ocean shadow-sm shadow-sky-200 font-semibold' : 'text-sky-900 hover:bg-sky-50'"
+                    >
+                        <i data-lucide="trophy" class="w-5 h-5 text-amber-500"></i>
+                        <span class="text-sm">Records</span>
+                    </router-link>
+
+
                     <!-- Aktifkan satu per satu setelah file views/ dibuat:
 
                     <router-link
